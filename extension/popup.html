@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mouse Marathon</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="xp-window">
+        <div class="xp-titlebar">
+            <span class="xp-titlebar-icon">M</span>
+            <span class="xp-titlebar-text">Mouse Marathon</span>
+            <div class="xp-titlebar-buttons">
+                <button class="xp-btn-close" id="closeBtn">✕</button>
+            </div>
+        </div>
+        <div class="xp-body">
+            <!-- Countdown Timer -->
+            <div id="timerContainer" style="text-align: center; font-weight: bold; color: #CC0000; margin-bottom: 6px; font-size: 14px;">
+                Time Left: <span id="countdownText">--:--</span>
+            </div>
+
+            <!-- Health Bar -->
+            <div class="xp-group" style="margin-bottom: 6px; border: 1px solid #B4B4B4; border-radius: 4px; padding: 4px; background: #FFF;">
+                <div style="font-weight: bold; font-size: 10px; margin-bottom: 2px; color: #003399;">Sanity Level</div>
+                <div style="width: 100%; height: 12px; background: #E8E8E0; border: 1px solid #888; border-radius: 2px; overflow: hidden; box-shadow: inset 1px 1px 2px rgba(0,0,0,0.2);">
+                    <div id="healthFill" style="width: 100%; height: 100%; background: linear-gradient(180deg, #50C750 0%, #36B336 40%, #1A8C1A 100%); transition: width 0.2s linear; box-shadow: inset 1px 1px 1px rgba(255,255,255,0.4);"></div>
+                </div>
+            </div>
+            
+            <button id="rewardBtn" class="btn" style="display: none; position: absolute; margin-bottom: 6px; background: linear-gradient(180deg, #FFD700 0%, #DAA520 100%); font-weight: bold; width: auto; padding: 8px 16px; z-index: 9999; cursor: pointer;">Claim Winner Reward!</button>
+            <button id="declineRewardBtn" class="btn" style="display: none; margin-bottom: 6px; background: linear-gradient(180deg, #888 0%, #555 100%); font-weight: bold; width: 100%; color: white;">Don't Want Reward</button>
+
+            <!-- Compact Toggles -->
+            <div class="xp-group" style="margin-bottom: 6px;">
+                <div class="xp-group-content" style="display: flex; gap: 10px; justify-content: center; padding: 6px;">
+                    <label style="display: flex; align-items: center; gap: 4px; cursor: pointer;">
+                        <input type="checkbox" id="hardModeToggle" style="margin: 0; cursor: pointer;"> Hard Mode
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 4px; cursor: pointer;">
+                        <input type="checkbox" id="darkThemeToggle" style="margin: 0; cursor: pointer;"> Dark Theme
+                    </label>
+                </div>
+            </div>
+
+            <div class="xp-group">
+                <div class="xp-group-header">Your Stats</div>
+                <div class="xp-group-content stats">
+                    <p>Total Distance Run</p>
+                    <h2 id="distanceDisplay">0 px</h2>
+                </div>
+            </div>
+            <div class="task-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; margin-bottom: 6px;">
+                <button id="tasksBtn" class="btn task-btn" style="aspect-ratio: 2/1; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: bold;" disabled><span class="task-icon" style="font-size: 16px; margin-bottom: 2px;">🔒</span>Task One</button>
+                <button id="taskTwoBtn" class="btn task-btn" style="aspect-ratio: 2/1; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: bold;" disabled><span class="task-icon" style="font-size: 16px; margin-bottom: 2px;">🔒</span>Task Two</button>
+                <button id="taskThreeBtn" class="btn task-btn" style="aspect-ratio: 2/1; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: bold;" disabled><span class="task-icon" style="font-size: 16px; margin-bottom: 2px;">🔒</span>Task Three</button>
+                <button id="taskFourBtn" class="btn task-btn" style="aspect-ratio: 2/1; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: bold;" disabled><span class="task-icon" style="font-size: 16px; margin-bottom: 2px;">🔒</span>Task Four</button>
+            </div>
+
+            <div id="tasksPanel" class="xp-group" style="display: none; margin-bottom: 6px;">
+                <div class="xp-group-header">Task One List</div>
+                <div class="xp-group-content">
+                    <ul id="tasksList" style="list-style-type: none; padding: 0; margin: 0; text-align: left;"></ul>
+                </div>
+            </div>
+            
+            <div id="taskTwoPanel" class="xp-group" style="display: none; margin-bottom: 6px;">
+                <div class="xp-group-header">Task Two: Dice Roller</div>
+                <div class="xp-group-content" style="text-align: center;">
+                    <p style="margin: 0 0 8px 0; font-weight: bold;">Target Sum: <span id="targetSumDisplay" style="color: #CC0000; font-size: 14px;">?</span></p>
+                    <div style="display: flex; justify-content: center; gap: 8px; margin-bottom: 8px;">
+                        <div class="dice" id="die1">1</div>
+                        <div class="dice" id="die2">1</div>
+                        <div class="dice" id="die3">1</div>
+                    </div>
+                    <button id="rollDiceBtn" class="btn">Roll Dice</button>
+                    <p id="rollResult" style="margin: 6px 0 0 0; font-weight: bold; color: #006600; display: none;">Rolled: 3</p>
+                </div>
+            </div>
+
+            <div id="taskThreePanel" class="xp-group" style="display: none; margin-bottom: 6px;">
+                <div class="xp-group-header">Task Three: Fun Quiz</div>
+                <div class="xp-group-content" style="text-align: left;">
+                    <p id="mcqQuestion" style="margin: 0 0 8px 0; font-weight: bold; font-size: 12px;"></p>
+                    <div id="mcqOptions" style="display: flex; flex-direction: column; gap: 4px;"></div>
+                    <p id="mcqResult" style="margin: 6px 0 0 0; font-weight: bold; display: none;"></p>
+                </div>
+            </div>
+
+            <div id="taskFourPanel" class="xp-group" style="display: none; margin-bottom: 6px;">
+                <div class="xp-group-header">Task Four: Guess the Number</div>
+                <div class="xp-group-content" style="text-align: center;">
+                    <p style="margin: 0 0 8px 0; font-weight: bold;">I'm thinking of a number (0-100).</p>
+                    <div style="display: flex; justify-content: center; gap: 4px; margin-bottom: 4px;">
+                        <input type="number" id="guessInput" min="0" max="100" placeholder="0-100" style="width: 60px; text-align: center; border: 1px solid #7F9DB9;">
+                    </div>
+                    <p id="guessResult" style="margin: 4px 0 0 0; font-weight: bold; color: #000; display: none;"></p>
+                </div>
+            </div>
+
+            <button id="randomizeBtn" class="btn" style="width: 100%; margin-bottom: 6px;" disabled><span class="task-icon" style="font-size: 14px; margin-right: 4px;">🔒</span>Gambling Zone</button>
+
+            <div class="xp-group">
+                <div class="xp-group-header">Global Leaderboard</div>
+                <div class="xp-group-content leaderboard-section">
+                    <ul id="leaderboardList">
+                        <li class="loading">Loading top runners...</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="popup.js"></script>
+</body>
+</html>
+     
