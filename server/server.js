@@ -15,8 +15,33 @@ const PORT = 3000;
 app.use(cors());
 app.use(express.json());
 
-app.get('/health', (req, res) => {
-    res.json({ status: 'healthy', timestamp: Date.now() });
+// POST /update-distance – accepts absolute total, not a delta
+app.post('/update-distance', async (req, res) => {
+    const { userId, totalDistance } = req.body;
+
+    if (!userId || typeof totalDistance !== 'number') {
+        return res.status(400).json({ error: "Invalid payload" });
+    }
+
+    if (totalDistance <= 0) {
+        return res.status(400).json({ error: "Distance must be positive" });
+    }
+
+    try {
+        const userRef = db.collection('leaderboard').doc(userId);
+        await userRef.set(
+            {
+                userId: userId,
+                totalDistance: totalDistance,
+                lastUpdated: admin.firestore.FieldValue.serverTimestamp()
+            },
+            { merge: true }
+        );
+        res.json({ success: true, totalDistance });
+    } catch (error) {
+        console.error('[Firestore] Error updating distance:', error);
+        res.status(500).json({ error: 'Failed to update distance' });
+    }
 });
 
 app.listen(PORT, () => {
