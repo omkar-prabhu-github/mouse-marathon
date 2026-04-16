@@ -1,0 +1,282 @@
+/* ===========================
+   Windows XP Luna Theme
+   =========================== */
+
+body {
+    width: 340px;
+    margin: 0;
+    padding: 0;
+    font-family: 'Tahoma', 'Segoe UI', sans-serif;
+    font-size: 11px;
+    color: #000;
+    background: #ECE9D8;
+}
+
+/* --- XP Window Frame --- */
+.xp-window {
+    border: 2px solid #0054E3;
+    border-radius: 8px 8px 0 0;
+    box-shadow:
+        2px 2px 8px rgba(0,0,0,0.35),
+        inset 0 0 0 1px rgba(255,255,255,0.15);
+    overflow: hidden;
+    background: #ECE9D8;
+}
+
+/* --- Title Bar --- */
+.xp-titlebar {
+    background: linear-gradient(180deg,
+        #0A246A 0%,
+        #3A6EA5 8%,
+        #4A86C8 18%,
+        #3A6EA5 50%,
+        #2260A0 52%,
+        #0A246A 100%
+    );
+    color: #FFF;
+    display: flex;
+    align-items: center;
+    padding: 3px 4px;
+    min-height: 26px;
+    user-select: none;
+}
+.xp-titlebar-icon {
+    font-size: 14px;
+    margin-right: 4px;
+}
+.xp-titlebar-text {
+    flex: 1;
+    font-size: 12px;
+    font-weight: 700;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.6);
+    letter-spacing: 0.3px;
+}
+
+/* --- Title Bar Buttons --- */
+.xp-titlebar-buttons {
+    display: flex;
+    gap: 2px;
+}
+.xp-titlebar-buttons button {
+    width: 21px;
+    height: 21px;
+    border: 1px solid rgba(0,0,0,0.3);
+    border-radius: 3px;
+    font-size: 9px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    font-family: 'Tahoma', sans-serif;
+    color: #FFF;
+}
+.xp-btn-minimize, .xp-btn-maximize {
+    background: linear-gradient(180deg, #3C8CE7 0%, #2566A8 40%, #1D4F91 100%);
+}
+.xp-btn-minimize:hover, .xp-btn-maximize:hover {
+    background: linear-gradient(180deg, #5CA4F7 0%, #3A7CC6 40%, #2A68B0 100%);
+}
+.xp-btn-close {
+    background: linear-gradient(180deg, #C75050 0%, #B33636 40%, #8C1A1A 100%);
+}
+.xp-btn-close:hover {
+    background: linear-gradient(180deg, #E06060 0%, #CC4444 40%, #A82020 100%);
+}
+
+/* --- Window Body --- */
+.xp-body {
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: #ECE9D8;
+}
+
+/* --- Group Boxes (XP-style fieldset) --- */
+.xp-group {
+    border: 1px solid #B4B4B4;
+    border-radius: 4px;
+    overflow: hidden;
+    background: #FFF;
+    box-shadow: inset 0 1px 0 #FFF, 0 1px 2px rgba(0,0,0,0.08);
+}
+.xp-group-header {
+    background: linear-gradient(180deg, #E8F0FE 0%, #D6E4F9 100%);
+    border-bottom: 1px solid #B4B4B4;
+    padding: 4px 8px;
+    font-weight: 700;
+    font-size: 11px;
+    color: #003399;
+}
+.xp-group-content {
+    padding: 8px;
+}
+
+/* --- Stats --- */
+.stats {
+    text-align: center;
+}
+.stats p {
+    margin: 0 0 4px 0;
+    font-size: 11px;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+h2 {
+    margin: 0;
+    font-size: 22px;
+    color: #006600;
+    font-weight: 700;
+}
+
+/* --- Leaderboard --- */
+.leaderboard-section {
+    display: flex;
+    flex-direction: column;
+}
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+li {
+    padding: 4px 0;
+    font-size: 11px;
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #E8E8E0;
+    color: #000;
+}
+li:last-child {
+    border-bottom: none;
+}
+.loading {
+    color: #888;
+    font-style: italic;
+    justify-content: center;
+}
+.rank {
+    font-weight: 500;
+}
+.rank.highlight {
+    color: #0054E3;
+    font-weight: 700;
+}
+.score {
+    color: #006600;
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+}
+
+/* --- Dice --- */
+.dice {
+    width: 24px;
+    height: 24px;
+    background: #FFF;
+    border: 1px solid #000;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 14px;
+    color: #000;
+    box-shadow: inset -1px -1px 2px rgba(0,0,0,0.2);
+}
+
+/* Hide number input arrows */
+input[type=number]::-webkit-inner-spin-button, 
+input[type=number]::-webkit-outer-spin-button { 
+  -webkit-appearance: none; 
+  margin: 0; 
+}
+
+/* --- Classic XP Buttons --- */
+.btn {
+    background: linear-gradient(180deg, #FFF 0%, #ECE9D8 50%, #D6D2C2 100%);
+    color: #000;
+    border: 1px solid #888;
+    border-radius: 3px;
+    padding: 6px 12px;
+    font-size: 11px;
+    font-weight: 400;
+    cursor: pointer;
+    font-family: 'Tahoma', sans-serif;
+    box-shadow:
+        inset 1px 1px 0 #FFF,
+        inset -1px -1px 0 #ACA899,
+        1px 1px 2px rgba(0,0,0,0.15);
+    transition: none;
+    outline: none;
+}
+.btn:hover {
+    background: linear-gradient(180deg, #FFF 0%, #F0EDE4 50%, #E0DDD2 100%);
+    border-color: #0054E3;
+    filter: none;
+}
+.btn:active {
+    background: linear-gradient(180deg, #D6D2C2 0%, #ECE9D8 50%, #FFF 100%);
+    box-shadow:
+        inset 1px 1px 2px rgba(0,0,0,0.3),
+        inset -1px -1px 0 #FFF;
+    transform: none;
+}
+.btn:focus {
+    outline: 1px dotted #000;
+    outline-offset: -3px;
+}
+.btn:disabled {
+    background: #E8E8E0;
+    color: #888;
+    border-color: #CCC;
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+/* --- Status Bar --- */
+.xp-statusbar {
+    background: linear-gradient(180deg, #ECE9D8 0%, #D6D2C2 100%);
+    border-top: 1px solid #B4B4B4;
+    padding: 3px 8px;
+    font-size: 11px;
+    color: #444;
+}
+
+/* ===========================
+   Animations (Surprise Btn)
+   =========================== */
+@keyframes pop-up {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+}
+
+.surprise-anim {
+    animation: pop-up 0.3s ease-out;
+}
+
+@keyframes float-up {
+    0% { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-40px) scale(1.15); }
+}
+
+.floating-text {
+    position: absolute;
+    pointer-events: none;
+    font-weight: 700;
+    font-size: 16px;
+    font-family: 'Tahoma', sans-serif;
+    animation: float-up 1s ease-out forwards;
+    text-shadow: 1px 1px 0 #FFF;
+    z-index: 100;
+}
+.floating-text.positive {
+    color: #006600;
+}
+.floating-text.negative {
+    color: #CC0000;
+}
+   
