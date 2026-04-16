@@ -67,6 +67,41 @@ app.get('/leaderboard', async (req, res) => {
     }
 });
 
+// --- HARD MODE EYE TRACKING ---
+const { spawn } = require('child_process');
+let pythonProcess = null;
+let eyeContact = false;
+
+app.post('/hard-mode', (req, res) => {
+    const { enabled } = req.body;
+    if (enabled) {
+        if (!pythonProcess) {
+            eyeContact = false;
+            pythonProcess = spawn('python', ['../facedetector.py']);
+            pythonProcess.stdout.on('data', (data) => {
+                const output = data.toString().toLowerCase();
+                if (output.includes('yes') || output.includes('detected')) {
+                    eyeContact = true;
+                } else if (output.includes('no') || output.includes('none')) {
+                    eyeContact = false;
+                }
+            });
+            pythonProcess.on('close', (code) => {
+                pythonProcess = null;
+                eyeContact = false;
+            });
+        }
+        res.json({ message: "Hard mode activated, camera started." });
+    } else {
+        if (pythonProcess) {
+            pythonProcess.kill();
+            pythonProcess = null;
+        }
+        eyeContact = false;
+        res.json({ message: "Hard mode deactivated." });
+    }
+});
+
 app.listen(PORT, () => {
     console.log(`Mouse Marathon server listening on port ${PORT}`);
 });
