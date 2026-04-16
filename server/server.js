@@ -44,6 +44,29 @@ app.post('/update-distance', async (req, res) => {
     }
 });
 
+// GET /leaderboard
+app.get('/leaderboard', async (req, res) => {
+    try {
+        const snapshot = await db.collection('leaderboard')
+            .orderBy('totalDistance', 'desc')
+            .limit(10)
+            .get();
+
+        const top10 = snapshot.docs.map(doc => {
+            const data = doc.data();
+            return { userId: data.userId, totalDistance: data.totalDistance };
+        });
+
+        res.json(top10);
+    } catch (error) {
+        console.error('[Firestore] Error fetching leaderboard:', error);
+        res.status(500).json({ error: 'Failed to fetch leaderboard' });
+    }
+        console.error('[Firestore] Error updating distance:', error);
+        res.status(500).json({ error: 'Failed to update distance' });
+    }
+});
+
 app.listen(PORT, () => {
     console.log(`Mouse Marathon server listening on port ${PORT}`);
 });
